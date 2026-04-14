@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Rendimiento Escolar</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>📊 Dashboard de Rendimiento Escolar</h1>
+                <p class="subtitle">Análisis dinámico del desempeño académico</p>
+            </div>
+            <button class="btn-print" onclick="imprimirDashboard()">🖨️ Generar PDF</button>
+        </header>
+
+        <!-- Tarjetas de Estadísticas -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <h3>Promedio General</h3>
+                <p class="stat-value" id="promedio">0.0</p>
+                <span class="stat-label">de 10 puntos</span>
+            </div>
+            <div class="stat-card best">
+                <h3>Mejor Alumno</h3>
+                <p class="stat-name" id="mejorAlumno">-</p>
+                <p class="stat-note" id="mejorNota">0.0</p>
+            </div>
+            <div class="stat-card worst">
+                <h3>Peor Alumno</h3>
+                <p class="stat-name" id="peorAlumno">-</p>
+                <p class="stat-note" id="peorNota">0.0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total de Alumnos</h3>
+                <p class="stat-value" id="totalAlumnos">0</p>
+                <span class="stat-label">estudiantes</span>
+            </div>
+        </section>
+
+        <!-- Gráfico de Barras -->
+        <section class="chart-section">
+            <h2>Rendimiento por Estudiante</h2>
+            <div class="chart-container">
+                <div class="chart-bars" id="chartBars">
+                <!-- Las barras se generarán dinámicamente aquí -->    
+                    
+                    
+                </div>
+            </div>
+            <div class="chart-legend">
+                <p>Altura de barra proporcional a la calificación (0-10)</p>
+            </div>
+        </section>
+
+        <!-- Lista de Alumnos -->
+        <section class="students-section">
+            <h2>Listado de Alumnos</h2>
+            <div class="table-responsive">
+                <table class="students-table">
+                    <thead>
+                        <tr>
+                            <th>Posición</th>
+                            <th>Nombre</th>
+                            <th>Nota</th>
+                            <th>Desempeño</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsBody">
+                        <!-- Los alumnos se generarán dinámicamente aquí -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Generated: <span id="fecha"></span> | Dashboard de Rendimiento Escolar v1.0</p>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

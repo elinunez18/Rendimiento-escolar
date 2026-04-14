@@ -1,0 +1,502 @@
+/* ============================================
+   ESTILOS GENERALES Y VARIABLES
+   ============================================ */
+
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --success-color: #27ae60;
+    --warning-color: #f39c12;
+    --light-gray: #ecf0f1;
+    --white: #ffffff;
+    --text-dark: #2c3e50;
+    --text-light: #7f8c8d;
+    --border-radius: 12px;
+    --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--text-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+
+.header {
+    background: var(--white);
+    padding: 40px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.header-content h1 {
+    font-size: 2.5em;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.header .subtitle {
+    font-size: 1.1em;
+    color: var(--text-light);
+    font-weight: 300;
+}
+
+.btn-print {
+    background: linear-gradient(135deg, var(--secondary-color), #2980b9);
+    color: var(--white);
+    padding: 12px 28px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1em;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+    transition: var(--transition);
+    font-weight: 600;
+}
+
+.btn-print:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(52, 152, 219, 0.4);
+}
+
+/* ============================================
+   TARJETAS DE ESTADÍSTICAS
+   ============================================ */
+
+.stats-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    text-align: center;
+    transition: var(--transition);
+    border-top: 4px solid var(--secondary-color);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.stat-card.best {
+    border-top-color: var(--success-color);
+}
+
+.stat-card.worst {
+    border-top-color: var(--accent-color);
+}
+
+.stat-card h3 {
+    font-size: 0.95em;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.stat-value {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin-bottom: 5px;
+}
+
+.stat-name {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.stat-note {
+    font-size: 1.3em;
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+.stat-label {
+    font-size: 0.9em;
+    color: var(--text-light);
+    display: block;
+    margin-top: 10px;
+}
+
+/* ============================================
+   SECCIÓN DE GRÁFICO
+   ============================================ */
+
+.chart-section {
+    background: var(--white);
+    padding: 40px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    margin-bottom: 40px;
+}
+
+.chart-section h2 {
+    font-size: 1.8em;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.chart-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 300px;
+    gap: 15px;
+    padding: 20px;
+    background: linear-gradient(to bottom, #f8f9fa, #ffffff);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    min-height: 350px;
+}
+
+.chart-bars {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 15px;
+    min-height: 300px;
+    padding: 10px;
+    width: 100%;
+}
+
+.barra-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 50px;
+}
+
+.barra {
+    width: 45px;
+    background: linear-gradient(180deg, #3498db 0%, #2980b9 100%);
+    border-radius: 8px 8px 0 0;
+    transition: var(--transition);
+    box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+    position: relative;
+    min-height: 10px;
+}
+
+.barra:hover {
+    background: linear-gradient(180deg, #2980b9 0%, #1f618d 100%);
+    transform: scaleY(1.05);
+    box-shadow: 0 6px 15px rgba(52, 152, 219, 0.5);
+}
+
+.barra-valor {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: 700;
+    font-size: 0.9em;
+    color: var(--secondary-color);
+}
+
+.barra-nombre {
+    font-size: 0.85em;
+    color: var(--text-dark);
+    font-weight: 600;
+    text-align: center;
+    word-break: break-word;
+}
+
+.chart-legend {
+    text-align: center;
+    font-size: 0.95em;
+    color: var(--text-light);
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+/* ============================================
+   SECCIÓN DE TABLA DE ALUMNOS
+   ============================================ */
+
+.students-section {
+    background: var(--white);
+    padding: 40px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    margin-bottom: 40px;
+}
+
+.students-section h2 {
+    font-size: 1.8em;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    border-radius: 8px;
+}
+
+.students-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1em;
+}
+
+.students-table thead {
+    background: linear-gradient(135deg, var(--primary-color), #34495e);
+    color: var(--white);
+}
+
+.students-table th {
+    padding: 18px;
+    text-align: left;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.9em;
+}
+
+.students-table tbody tr {
+    border-bottom: 1px solid #ecf0f1;
+    transition: var(--transition);
+}
+
+.students-table tbody tr:hover {
+    background: #f8f9fa;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.students-table td {
+    padding: 18px;
+    color: var(--text-dark);
+}
+
+.students-table td:first-child {
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+.desempen-excellent {
+    background: #d5f4e6;
+    color: var(--success-color);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+.desempen-good {
+    background: #ffeaa7;
+    color: #d63031;
+    color: #e67e22;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+.desempen-average {
+    background: #fab1a0;
+    color: #d63031;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+.desempen-poor {
+    background: #ffcccc;
+    color: var(--accent-color);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.footer {
+    background: var(--white);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    text-align: center;
+    color: var(--text-light);
+    font-size: 0.95em;
+    box-shadow: var(--box-shadow);
+    margin-bottom: 20px;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+    }
+
+    .header-content h1 {
+        font-size: 2em;
+    }
+
+    .stats-section {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .chart-bars {
+        gap: 10px;
+        min-height: 250px;
+    }
+
+    .barra {
+        width: 35px;
+    }
+
+    .students-table {
+        font-size: 0.9em;
+    }
+
+    .students-table th,
+    .students-table td {
+        padding: 12px 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+
+    .header {
+        padding: 20px;
+    }
+
+    .header-content h1 {
+        font-size: 1.5em;
+    }
+
+    .stats-section {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .chart-section,
+    .students-section,
+    .footer {
+        padding: 20px;
+    }
+
+    .chart-section h2,
+    .students-section h2 {
+        font-size: 1.4em;
+        margin-bottom: 20px;
+    }
+
+    .chart-bars {
+        gap: 8px;
+        min-height: 250px;
+    }
+
+    .barra {
+        width: 30px;
+    }
+
+    .barra-nombre {
+        font-size: 0.75em;
+    }
+
+    .students-table {
+        font-size: 0.85em;
+    }
+
+    .students-table th,
+    .students-table td {
+        padding: 10px 6px;
+    }
+}
+
+/* ============================================
+   ESTILOS PARA IMPRESIÓN (PDF)
+   ============================================ */
+
+@media print {
+    body {
+        background: var(--white);
+    }
+
+    .container {
+        max-width: 100%;
+        padding: 0;
+    }
+
+    .header {
+        margin-bottom: 30px;
+        page-break-after: avoid;
+    }
+
+    .btn-print {
+        display: none;
+    }
+
+    .stats-section,
+    .chart-section,
+    .students-section {
+        page-break-inside: avoid;
+        margin-bottom: 30px;
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+
+    .stat-card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+}
